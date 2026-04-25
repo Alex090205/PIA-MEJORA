@@ -1,0 +1,23 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Registrar Nuevo Empleado{% endblock %}
+
+{% block content %}
+    <div class="form-container">
+        <h2>Registrar Nuevo Empleado</h2>
+        <p>El nombre de usuario se generará automáticamente.</p>
+
+        <p style="background-color: #e9f7fd; border-left: 5px solid #007bff; padding: 15px; margin-bottom: 20px;">
+            <strong>Instrucción:</strong> Asigna una contraseña temporal. El empleado deberá cambiarla en su primer inicio de sesión.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Crear Empleado</button>
+                <a href="{% url 'admin_home' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

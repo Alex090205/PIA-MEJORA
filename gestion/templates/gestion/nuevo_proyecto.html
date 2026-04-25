@@ -1,0 +1,21 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Nuevo Proyecto{% endblock %}
+{% block main_class %}main-center{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <h1>Crear nuevo proyecto</h1>
+    <p>Completa los campos para registrar un nuevo proyecto.</p>
+
+    <form method="post" class="form-simple">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Guardar proyecto</button>
+    </form>
+
+    <a href="{% url 'admin_home' %}" class="btn btn-secondary mt-2">← Volver al panel de administrador</a>
+</div>
+{% endblock %}
+
+

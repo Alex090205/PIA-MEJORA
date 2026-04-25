@@ -1,0 +1,27 @@
+{% extends "gestion/base.html" %}
+{% block title %}Asignar Proyecto{% endblock %}
+
+{% block content %}
+<h1>🧩 Asignar Proyecto a {{ empleado.username }}</h1>
+<p>Selecciona el proyecto y el rol que desempeñará el empleado dentro del mismo.</p>
+<hr>
+
+<form method="post" class="form-asignar">
+  {% csrf_token %}
+  
+  <div class="form-group">
+    <label for="{{ form.proyecto.id_for_label }}">Proyecto</label>
+    {{ form.proyecto }}
+  </div>
+
+  
+
+  <div class="form-buttons">
+    <button type="submit" class="btn btn-primary">Asignar</button>
+    <a href="{% url 'lista_empleados' %}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+
+
+{% endblock %}
+

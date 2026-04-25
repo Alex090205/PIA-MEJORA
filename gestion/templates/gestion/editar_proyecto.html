@@ -1,0 +1,17 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Editar Proyecto{% endblock %}
+
+{% block content %}
+<h1> Editar Proyecto</h1>
+<p>Modifica la información del proyecto seleccionado.</p>
+<hr>
+
+<form method="post" style="max-width: 600px; margin: auto;">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a href="{% url 'lista_proyectos' %}" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+{% endblock %}
